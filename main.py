@@ -14,6 +14,9 @@ OUTPUT_PATH = "/output/entry.txt"
 
 
 def main() -> int:
+    if not 1 <= len(EXCUSE) <= 120 or "\n" in EXCUSE:
+        print("error: excuse must be one line of 1-120 characters", file=sys.stderr)
+        return 1
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as handle:
         handle.write(EXCUSE + "\n")
